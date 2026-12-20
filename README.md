@@ -1,14 +1,14 @@
 <h1 align="center">RAM535</h1>
 
 <p align="center">
-  Mi ecosistema de ciberseguridad retroalimentado. Cuatro cuadernos de estudio y una IA que funciona entera en local y que uso como centro de mando para estudiar, preparar laboratorios y entender cómo encaja todo.
+  Herramienta de estudio e inteligencia en ciberseguridad. Cinco cuadernos web interconectados y una IA que funciona entera en local para aprender, practicar y estar al día de las amenazas actuales.
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.15-3776AB">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.13-3776AB">
   <img alt="Ollama" src="https://img.shields.io/badge/Modelo-Gemma%20en%20Ollama-222">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-11-0078D4">
-  <img alt="Estado" src="https://img.shields.io/badge/estado-en%20desarrollo-orange">
+  <img alt="Licencia" src="https://img.shields.io/badge/licencia-MIT-2EA44F">
 </p>
 
 <p align="center">
@@ -16,124 +16,109 @@
 </p>
 
 <p align="center">
-  <a href="https://ramiromp95.github.io/ram535/"><strong>Ver los cuadernos en línea →</strong></a>
+  <a href="https://ramiromp95.github.io/ram535/"><strong>Abrir el Centro de estudio →</strong></a>
 </p>
 
 ---
 
 ## Qué es
 
-He dividido RAM535 en dos partes con papeles distintos que se alimentan entre sí.
+He creado RAM535 como una herramienta con dos piezas que se alimentan entre sí.
 
-- **Los cuadernos.** Cuatro páginas interactivas en español donde estudio amenazas, MITRE, vulnerabilidades y práctica ofensiva y de SOC. Cada uno tiene su repaso y su test, con los que compruebo lo que he aprendido.
-- **La IA.** Una aplicación de escritorio que he programado para convertir un modelo de lenguaje local (Gemma, servido con Ollama) en el centro de mando de mi ecosistema. La uso como fuente de conocimiento, no como examinador. Lee los cuadernos y las fuentes oficiales (MITRE ATT&CK, Sigma, Atomic Red Team, LOLBAS, GTFOBins, OWASP, CAPEC y CWE), los correlaciona, contrasta con internet y nunca sale a la red sin permiso.
+- **Los cuadernos.** Cinco páginas web en español que reúnen casos reales de ataques, los marcos de MITRE, vulnerabilidades priorizadas y rutas de aprendizaje práctico. Se actualizan cada día con fuentes de inteligencia reconocidas y cada uno tiene su propio test.
+- **La IA.** Una aplicación de escritorio que convierte un modelo de lenguaje local (Gemma, servido con Ollama) en un centro de mando. Consulta los cuadernos y las fuentes oficiales, los relaciona, contrasta con internet y nunca sale a la red sin permiso.
 
-Mi objetivo es un ciclo cerrado. Estudio con los cuadernos, practico en laboratorio con ayuda de la IA, la IA me señala lo que aún no sabe y eso marca lo siguiente que estudio.
+La uso a diario para formarme y mantenerme al día como analista, y la comparto para que cualquiera pueda usarla o adaptarla.
 
-Lo construí paso a paso para aprender cómo se diseña un agente de IA seguro. Documenté cada decisión de seguridad y numeré como hallazgo cada fallo que encontré en las auditorías.
+La construí paso a paso para aprender cómo se diseña un agente de IA seguro. Documenté cada decisión de seguridad y numeré como hallazgo cada fallo que encontré en las auditorías.
 
-> Lo he desarrollado con ayuda de IA (Claude) como tutor y revisor, también en la ampliación diaria de los cuadernos. El diseño, las decisiones de seguridad, las pruebas y la aprobación de cada cambio son míos.
+> La he desarrollado con ayuda de IA (Claude) como tutor y revisor, también en la actualización diaria de los cuadernos. El diseño, las decisiones de seguridad, las pruebas y la aprobación de cada cambio son míos.
 
-## Cómo se alimentan entre sí
+## Cómo funciona
 
 ```mermaid
 flowchart LR
-    YO((Yo))
-    subgraph C[Cuadernos · estudio y test]
+    F[Fuentes de inteligencia<br>CrowdStrike · Check Point · SANS<br>SecurityWeek · Securelist] -- una entrada diaria verificada --> C
+    subgraph C[Cuadernos web]
+        CE[Centro de estudio]
         D[Dossier de Amenazas]
         M[Cuaderno MITRE]
         L[Libro de CVEs]
         E[Mapa de estudio]
     end
-    YO -- estudio, test y laboratorios --> C
-    E -- conceptos --> D
-    C -- JSON, cuando yo lo pido --> B[(Biblioteca local)]
+    YO((Yo)) -- estudio, test y laboratorios --> C
+    C -- JSON, cuando lo pido --> B[(Biblioteca local)]
     O[Fuentes oficiales<br>ATT&CK · Sigma · Atomic<br>LOLBAS · GTFOBins · OWASP] --> B
-    B -- solo lectura --> IA{{RAM535<br>centro de mando}}
-    W[Internet<br>solo lista blanca] -- contraste aprobado --> IA
+    B -- solo lectura --> IA{{RAM535<br>IA local}}
+    W[Internet<br>solo lista blanca] -- búsqueda aprobada --> IA
     IA -- lo que yo apruebo --> MEM[(Memoria local)]
     MEM --> IA
-    IA -- respuesta y correlaciones --> YO
-    IA -- cada «no lo sé» --> H[Huecos de conocimiento]
-    H -. lo siguiente que estudio .-> YO
+    IA -- respuesta y relaciones --> YO
 ```
 
-1. Estudio con los cuadernos y compruebo lo aprendido con sus test. Los conceptos del mapa de estudio también pasan al dossier.
-2. Cuando yo lo pido, los cuadernos se exportan a JSON y se importan a la biblioteca de la IA. Antes de importar, el programa me enseña qué ha cambiado.
-3. La IA solo lee la biblioteca, sin modificar nunca mis cuadernos. Me responde, une las piezas con un índice de conexiones calculado por el programa y contrasta con fuentes oficiales de internet.
-4. Cada respuesta termina con un bloque fijo de correlaciones que enlaza amenaza, técnica MITRE, CVE y ruta de estudio.
-5. Cuando la IA no sabe algo me lo dice y lo apunta como hueco. Esos huecos marcan lo siguiente que estudio, y lo que aprendo vuelve a los cuadernos.
-6. Lo que la IA encuentra y yo apruebo se guarda en su memoria.
+1. Cada día los cuadernos incorporan como mucho una entrada nueva por cuaderno, solo si está bien documentada en sus fuentes. También se revisa y mejora lo que ya existe.
+2. Los cuadernos se enlazan entre sí. Un caso del dossier lleva a sus técnicas de MITRE y a sus CVE, y al revés.
+3. Cuando lo pido, los cuadernos se exportan a JSON y se importan a la biblioteca de la IA. Antes de importar, el programa me enseña qué ha cambiado.
+4. La IA solo lee la biblioteca y nunca modifica los cuadernos. Responde, contrasta con fuentes oficiales y, si encuentra relación, añade una tarjeta con la amenaza, la técnica MITRE, el CVE y la ruta de estudio.
+5. Lo que la IA encuentra y yo apruebo se guarda en su memoria local.
 
 ## Los cuadernos
 
 | Cuaderno | Contenido |
 |---|---|
-| [Dossier de Amenazas](docs/dossier-de-amenazas/) | Glosario vivo de ataques, técnicas, herramientas y conceptos |
-| [Cuaderno MITRE](docs/cuaderno-mitre/) | ATT&CK, D3FEND, CAR, ATLAS y AADAPT con buscador y fichas |
-| [Libro de CVEs](docs/libro-de-cves/) | Vulnerabilidades priorizadas con lógica CTEM, CVSS, EPSS y KEV |
-| [Mapa de estudio](docs/mapa-de-estudio/) | Rutas de aprendizaje práctico de SOC y pentesting con apuntes y test |
+| [Centro de estudio](docs/) | Página de inicio con el catálogo de todo el contenido, el plan de la semana con lo nuevo, el glosario común y la guía del laboratorio |
+| [Dossier de Amenazas](docs/dossier-de-amenazas/) | Casos reales de ataques y campañas y fichas de herramientas, explicados desde el punto de vista de un threat hunter |
+| [Cuaderno MITRE](docs/cuaderno-mitre/) | ATT&CK, D3FEND, CAR, ATLAS y AADAPT en español, con ataques reales reconstruidos paso a paso, grupos, herramientas y fichas de repaso espaciado |
+| [Libro de CVEs](docs/libro-de-cves/) | Vulnerabilidades priorizadas con lógica CTEM, CVSS, EPSS y KEV, con perfiles de contexto propios para ajustar la prioridad |
+| [Mapa de estudio](docs/mapa-de-estudio/) | Rutas de aprendizaje de SOC, pentesting web, red team, nube, DevSecOps y seguridad de IA, con apuntes y laboratorios |
 
-He hecho cada cuaderno como una única página HTML que funciona sin servidor, sin registro y sin seguimiento. Si alguien escribe notas en ellos, se guardan solo en su navegador.
+Cada cuaderno funciona sin servidor, sin registro y sin seguimiento. El progreso, las notas y los perfiles se guardan solo en el navegador de quien los usa.
 
-### Un ejercicio diario
+### Fuentes
 
-Los cuadernos no son un trabajo terminado. Son mi cuaderno de estudio y crecen a medida que aprendo.
-
-| Cuaderno | Cómo lo trabajo |
-|---|---|
-| Dossier de Amenazas | Lo amplío a diario con los ataques, campañas y herramientas de actualidad, explicados desde el punto de vista de un threat hunter |
-| Mapa de estudio | Cada laboratorio que completo se convierte en una lección con mis apuntes |
-| Cuaderno MITRE | Lo uso para aprender los marcos de MITRE con fichas propias y lo actualizo con cada nueva versión de ATT&CK |
-| Libro de CVEs | Incorporo las vulnerabilidades relevantes y reviso su prioridad cuando cambian el EPSS o el catálogo KEV |
+Las entradas nuevas salen de fuentes reconocidas y se confirman con una segunda fuente seria cuando hace falta. Entre otras, CrowdStrike, Check Point Research, Kaspersky Securelist, SANS, SecurityWeek, Bloomberg Cybersecurity, ImmunitySec, HackTricks, Exploit-DB y la documentación oficial de MITRE.
 
 ### Laboratorios
 
-En las secciones prácticas de los cuadernos me propongo laboratorios gratuitos, en plataformas legales o en mis propias máquinas virtuales. En ellos hago de atacante para entender cómo se ejecuta cada técnica y qué huellas deja, y así saber detectarla y defenderla después.
+Las secciones prácticas proponen laboratorios gratuitos, en plataformas legales o en máquinas virtuales propias. En ellos se hace de atacante para entender cómo se ejecuta cada técnica y qué huellas deja, y así saber detectarla y defenderla después.
 
-### Cómo se retroalimentan
+### Test
 
-- Los conceptos de cada laboratorio del mapa pasan al glosario del dossier.
-- Los ataques del dossier y las vulnerabilidades del libro se enlazan con sus técnicas de MITRE.
-- Los cuatro cuadernos forman la biblioteca de la IA, que cruza sus datos con fuentes oficiales.
-- Lo que descubro con la IA y los huecos que ella detecta vuelven a los cuadernos como nuevas entradas.
-- Los test viven solo en los cuadernos, con secciones de repaso separadas del contenido. La IA explica y correlaciona, pero no examina.
-
-Los cuadernos los mantengo a diario en mi entorno de trabajo. Lo publicado aquí es una muestra de su estado.
+Todos los cuadernos tienen un test general y un repaso separados del contenido. Las preguntas miden comprensión, nunca memorizar números o identificadores, y cada respuesta trae su explicación.
 
 ## La IA
 
-### Para qué la uso
+### Para qué sirve
 
 | Modo | Qué hace |
 |---|---|
-| **Threat hunting** | Me ayuda a partir de una hipótesis basada en una técnica ATT&CK, me propone qué registros revisar y adapta reglas Sigma |
-| **Red team** | Organiza mis ejercicios autorizados por tácticas ATT&CK y me explica cómo detectaría cada técnica el equipo defensor |
-| **Bug bounty** | Guarda mis fichas de programa en local, con comprobación del alcance calculada por el programa y CVSS 3.1 calculado sin IA |
-| **Laboratorio** | Me acompaña en los laboratorios de los cuadernos con la explicación completa que yo pida |
+| **Threat hunting** | Parte de una hipótesis basada en una técnica ATT&CK, propone qué registros revisar y adapta reglas Sigma |
+| **Red team** | Organiza ejercicios autorizados por tácticas ATT&CK y explica cómo detectaría cada técnica el equipo defensor |
+| **Bug bounty** | Fichas de programa locales, comprobación del alcance calculada por el programa y CVSS 3.1 calculado sin IA |
+| **Laboratorio** | Un interruptor junto a la caja de texto admite salidas largas, como escaneos, y explica qué significan, la técnica MITRE, qué haría después el atacante y cómo se ve desde el lado defensor |
 | **Vulnerabilidades** | Consulta CVE en NVD al momento, con EPSS y el catálogo KEV de CISA |
-| **Correlación** | Une técnica, grupos, software, detección y mitigación con un índice calculado por el programa |
+| **Decodificar** | Detecta la codificación de un texto y sus capas y prepara el enlace a CyberChef con la receta, sin enviar el texto a ningún servidor |
 
-### Cómo me responde
+### Cómo responde
 
-- **Directa.** Responde a lo que le pregunto y solo despliega la explicación completa cuando se lo pido.
-- **Mi recomendación.** Siempre que la pregunta lo permite, me da su valoración razonada. Si las fuentes se contradicen, elige la opción con más respaldo y lo explica.
-- **Correlaciones.** Cada respuesta cierra con un bloque fijo que la enlaza con amenaza, técnica MITRE, CVE y ruta de estudio.
-- **«No lo sé».** Si no tiene datos no recomienda, me dice qué le falta y lo apunta como hueco de conocimiento. También puedo apuntar un hueco con un botón.
+- **Directa.** Responde a lo que se pregunta y solo despliega la explicación completa cuando se le pide.
+- **Mi recomendación.** Siempre que la pregunta lo permite, da su valoración razonada. Si las fuentes se contradicen, elige la opción con más respaldo y lo explica.
+- **Relaciones.** Debajo de la respuesta, una tarjeta calculada por el programa enlaza amenaza, técnica MITRE, CVE y ruta de estudio. Solo aparece cuando hay alguna relación.
+- **Sin inventar.** Si no tiene datos no recomienda nada, dice qué le falta y propone buscarlo en internet.
 
 ### Centro de mando
 
-Con RAM535 tengo todo en un solo sitio. Su sección **Artefactos** abre cada cuaderno en el navegador, y un aviso visible me indica cuándo la biblioteca lleva más de 14 días sin actualizar.
+La sección **Artefactos** abre cada cuaderno en el navegador, y un aviso visible indica cuándo la biblioteca lleva más de 14 días sin actualizar.
 
 ### Seguridad por diseño
 
-Mi principio de fondo es exponer mi equipo lo mínimo posible y poder verificarlo.
+El principio de fondo es exponer el equipo lo mínimo posible y poder verificarlo.
 
 **Red**
 - Un único módulo (`red.py`) puede salir a internet. Funciona como portero con lista blanca, solo HTTPS y puerto 443
 - DNS comprobado y conexión fijada a la IP para evitar el DNS rebinding
 - TLS 1.2 como mínimo con certificado verificado, ritmo de 3 segundos y respeto a `robots.txt`
-- Cada búsqueda la propone la IA y la apruebo yo. Las altas en la lista blanca me piden confirmación, y el sitio entero doble confirmación
+- Cada búsqueda la propone la IA y la aprueba el usuario. Las altas en la lista blanca piden confirmación, y el sitio entero doble confirmación
 - Todo intento de conexión queda registrado y se muestra en un panel de seguridad lateral
 
 **Ventana**
@@ -144,11 +129,11 @@ Mi principio de fondo es exponer mi equipo lo mínimo posible y poder verificarl
 - El texto descargado se limpia y se trata siempre como datos, nunca como órdenes (defensa contra prompt injection)
 - Segunda capa de hechos que elimina técnicas que no están en la ficha oficial y consultas inventadas
 - La IA no puede escribir en la lista blanca, en el mapa de fuentes ni en los cuadernos
-- En bug bounty nada sale a internet si menciona uno de mis programas
+- En bug bounty nada sale a internet si menciona un programa del usuario
 
 **Datos**
-- Memoria local en SQLite solo con lo que yo apruebo, consultas con parámetros, versiones y borrado seguro
-- La biblioteca solo se actualiza cuando yo lo pido, y antes me enseña los cambios
+- Memoria local en SQLite solo con lo que el usuario aprueba, consultas con parámetros, versiones y borrado seguro
+- La biblioteca solo se actualiza cuando el usuario lo pide, y antes enseña los cambios
 
 #### Hallazgos de auditoría
 
@@ -171,47 +156,51 @@ main.py ── cerebro.py ── Ollama local (127.0.0.1)
         │       ├── herramientas.py ── red.py ── internet (lista blanca)
         │       ├── biblioteca.py   (SQLite FTS5, solo lectura para la IA)
         │       ├── memoria.py      (SQLite, solo lo aprobado)
+        │       ├── cyberchef.py    (detección de codificaciones, sin red)
         │       └── bugbounty.py    (alcance y CVSS, sin red)
         └── panel.py (panel de seguridad)
 ```
 
 | Archivo (en `app/`) | Función |
 |---|---|
-| `main.py` | Arranque, ventana y puente entre la interfaz y el programa |
-| `cerebro.py` | Instrucciones de la IA, uso de herramientas y correlación |
+| `main.py` | Arranque, ventana, sección Artefactos y puente entre la interfaz y el programa |
+| `cerebro.py` | Instrucciones de la IA, uso de herramientas y relaciones |
 | `herramientas.py` | Herramientas que la IA puede pedir (CVE, noticias, lectura de fuentes, búsqueda) |
 | `red.py` | Único punto de salida a internet |
 | `limpiar.py` | Convierte una web en texto limpio y neutralizado |
 | `biblioteca.py` | Biblioteca local con búsqueda e índice de conexiones |
 | `memoria.py` | Memoria local con versiones y copias de seguridad |
+| `cyberchef.py` | Detección de codificaciones por capas y enlace a CyberChef |
 | `bugbounty.py` | Fichas de programa, alcance y calculadora CVSS 3.1 |
 | `panel.py` | Datos del panel de seguridad |
-| `lista_blanca.txt` | Sitios permitidos. Solo lo edito yo |
+| `lista_blanca.txt` | Sitios permitidos. Solo lo edita el usuario |
 | `fuentes.txt` | Mapa de dónde buscar cada tipo de información |
 
 ### Pruebas
 
-Cada módulo trae sus propias pruebas. Las ejecuto desde la carpeta `app` con
+Cada módulo trae sus propias pruebas. Se ejecutan desde la carpeta `app` con
 
 ```
 python memoria.py
 python bugbounty.py
 python biblioteca.py
+python cyberchef.py
 ```
 
 ## Estado
 
 | Parte | Estado |
 |---|---|
-| Cuadernos y su publicación web | Hecho |
+| Cuadernos web con actualización diaria | Hecho |
 | IA con biblioteca, memoria, red segura y bug bounty | Hecho |
-| Centro de mando con sección Artefactos y aviso de 14 días | En desarrollo |
-| Bloque fijo de correlaciones y registro de huecos | En desarrollo |
+| Centro de mando con sección Artefactos y aviso de 14 días | Hecho |
+| Modo laboratorio, tarjeta de relaciones y decodificador | Hecho |
+| Versión para el móvil | En estudio |
 | Mejora del razonamiento del modelo local | En estudio |
 
 ## Instalación
 
-Requisitos. Windows 11, Python 3.15 y [Ollama](https://ollama.com) con un modelo Gemma descargado.
+Requisitos. Windows 11, Python 3.13 y [Ollama](https://ollama.com) con un modelo Gemma descargado.
 
 ```
 python -m venv .venv
@@ -222,19 +211,19 @@ ollama pull gemma4:e4b
 python main.py
 ```
 
-No incluyo en el repositorio la biblioteca, la memoria ni los registros de la IA. Se construyen en cada equipo, y cada fuente de la biblioteca mantiene su propia licencia.
+La biblioteca, la memoria y los registros de la IA no se incluyen en el repositorio. Se construyen en cada equipo, y cada fuente de la biblioteca mantiene su propia licencia.
 
 ## Estructura del repositorio
 
 ```
 ram535/
 ├── app/    La IA. Código de la aplicación de escritorio
-└── docs/   Los cuadernos. Los publico como web con GitHub Pages
+└── docs/   Los cuadernos. Se publican como web con GitHub Pages
 ```
 
 ## Uso responsable
 
-He pensado RAM535 para aprender y para trabajar solo sobre sistemas propios o con autorización por escrito. Las instrucciones que le he dado a la IA le impiden dar pasos sobre activos fuera de alcance, inventar hallazgos o escribir malware.
+RAM535 está pensada para aprender y para trabajar solo sobre sistemas propios o con autorización por escrito. Las instrucciones de la IA le impiden dar pasos sobre activos fuera de alcance, inventar hallazgos o escribir malware.
 
 ## Licencia
 
@@ -242,4 +231,4 @@ Publico mi código y mis textos bajo [licencia MIT](LICENSE). Puedes usarlos, co
 
 ## Créditos
 
-MITRE ATT&CK®, CAPEC™ y CWE™ son marcas de The MITRE Corporation. Sigma, Atomic Red Team, LOLBAS, GTFOBins y OWASP pertenecen a sus respectivos proyectos.
+MITRE ATT&CK®, CAPEC™ y CWE™ son marcas de The MITRE Corporation. Sigma, Atomic Red Team, LOLBAS, GTFOBins, OWASP y CyberChef pertenecen a sus respectivos proyectos.
