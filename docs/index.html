@@ -1,71 +1,378 @@
-<!doctype html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuadernos de ciberseguridad</title>
-<meta name="description" content="Material de estudio propio sobre ciberseguridad. Amenazas, MITRE ATT&CK, vulnerabilidades y rutas de aprendizaje SOC.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centro de estudio</title>
+<meta name="claude:search" content="Página de inicio que reúne cuatro cuadernos de estudio de ciberseguridad, el Dossier de Amenazas, el Cuaderno MITRE, el Mapa de estudio y el Libro de CVEs. Muestra el plan de estudio de la semana con casillas para marcar lo hecho, un glosario unificado con buscador y la guía única del laboratorio de prácticas. Diseño limpio con cuatro bloques de color, pensado sobre todo para el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#EEF1F3;--grid:#DCE2E7;--card:#F9FAFB;--text:#162033;--muted:#56627A;--line:#C7CFD8;--accent:#1C68A3}
-@media (prefers-color-scheme:dark){:root{--bg:#10161F;--grid:#18212D;--card:#151D28;--text:#E4E9F0;--muted:#9AA6B8;--line:#2A3544;--accent:#5DADEB}}
-*{box-sizing:border-box}
-body{margin:0;background-color:var(--bg);color:var(--text);font:16px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:880px;margin:0 auto;padding:72px 20px 56px}
-header{position:relative;isolation:isolate}
-header::before{content:"";position:absolute;inset:-72px -60px -160px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.6;-webkit-mask-image:radial-gradient(ellipse 70% 100% at 30% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 100% at 30% 0%,#000 20%,transparent 75%);pointer-events:none;z-index:-1}
-.eyebrow{font:600 12px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(40px,7vw,64px);line-height:1;margin:14px 0 18px;letter-spacing:-.02em;font-weight:800;font-stretch:85%}
-.lead{color:var(--muted);max-width:60ch;margin:0 0 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;gap:8px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
-.card h2{font-size:19px;margin:0}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.card span{margin-top:auto;padding-top:8px;font:600 13px "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--accent)}
-footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-footer p{margin:0 0 6px}
+:root{color-scheme:light dark;--paper:light-dark(#EEF1F3,#10161F);--card:light-dark(#FFFFFF,#18202B);--ink:light-dark(#162033,#E4E9F0);--soft:light-dark(#55606F,#9AA6B5);--line:light-dark(#C7CFD8,#2A3544);--mono:"JetBrains Mono",ui-monospace,monospace;--dos:#B3262F;--mit:#1C68A3;--map:light-dark(#17855A,#2FBF85);--cve:#A8680F;--ok:light-dark(#17775A,#3DDC97);--blue:#1C68A3;--amber:#A8680F;--red:#B3262F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-stretch:85%;font-weight:800;line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--mit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="eyebrow">RAM535 · Cuadernos</div>
-    <h1>Cuadernos de ciberseguridad</h1>
-    <p class="lead">Material de estudio que construyo y mantengo mientras me formo en threat hunting, ciberinteligencia y respuesta a incidentes. Son páginas interactivas, sin registro y sin seguimiento, donde estudio y me pongo a prueba con sus test. Forman la biblioteca de RAM535, mi IA local de ciberseguridad, que las lee, las correlaciona y me señala lo que aún me falta por estudiar.</p>
-  </header>
 
-  <div class="grid">
-    <a class="card" href="dossier-de-amenazas/">
-      <h2>Dossier de Amenazas</h2>
-      <p>Glosario vivo de ataques, técnicas, herramientas y conceptos, con fuentes y referencias a MITRE.</p>
-      <span>Abrir →</span>
-    </a>
-    <a class="card" href="cuaderno-mitre/">
-      <h2>Cuaderno MITRE</h2>
-      <p>ATT&amp;CK, D3FEND, CAR, ATLAS y AADAPT explicados en español, con buscador y fichas.</p>
-      <span>Abrir →</span>
-    </a>
-    <a class="card" href="libro-de-cves/">
-      <h2>Libro de CVEs</h2>
-      <p>Vulnerabilidades relevantes priorizadas con lógica CTEM, CVSS, EPSS y el catálogo KEV.</p>
-      <span>Abrir →</span>
-    </a>
-    <a class="card" href="mapa-de-estudio/">
-      <h2>Mapa de estudio</h2>
-      <p>Rutas de aprendizaje práctico de SOC, pentesting e ingeniería de seguridad, con apuntes propios y test.</p>
-      <span>Abrir →</span>
-    </a>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.top h1{font-size:1.25rem;margin-right:auto}
+nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav a{display:grid;place-items:center;min-height:40px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--soft)}
+nav a[aria-current=page]{background:var(--ink);color:var(--paper)}
+@media(max-width:520px){.top .wrap{padding-block:8px}.top h1{width:100%}nav{width:100%}nav a{flex:1;padding:0 6px}}
+</style>
+<header class="top"><div class="wrap">
+<h1>Centro de estudio</h1>
+<nav aria-label="Secciones">
+<a href="#inicio" id="n-inicio">Inicio</a>
+<a href="#glosario" id="n-glosario">Glosario</a>
+<a href="#laboratorio" id="n-laboratorio">Laboratorio</a>
+</nav>
+</div></header>
+
+<main>
+
+<style>
+.view{display:none;padding-block:22px 64px}.view.on{display:block}
+.view>h2{margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:168px;padding:16px;border-radius:14px;color:#fff;text-decoration:none;position:relative;overflow:hidden}
+.tile h2{font-size:clamp(1.35rem,4.6vw,2rem)}
+.tile p{margin:0;font-size:.93rem;line-height:1.4;opacity:.92;max-width:34ch}
+.tile .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.78rem;font-weight:700}
+.tile .go b{font-size:1.4rem;line-height:1}
+.tile .n{font-family:var(--mono);font-size:.78rem;opacity:.9}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.t-dos{background:var(--dos)}.t-mit{background:var(--mit)}.t-map{background:#17855A}.t-cve{background:var(--cve)}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:220px}}
+</style>
+<section class="view wrap" id="v-inicio" aria-labelledby="h-inicio">
+<h2 id="h-inicio" style="font-size:clamp(1.9rem,6vw,2.8rem)">Catálogo</h2>
+<div class="tiles" id="tiles"></div>
+
+<style>
+.plan{margin-top:28px;display:grid;gap:14px}
+.plan h2{font-size:1.5rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{font-size:1.08rem;margin-bottom:10px}
+.meta{font-family:var(--mono);font-size:.76rem;color:var(--soft)}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+.item label{cursor:pointer}
+.item.done label{opacity:.55;text-decoration:line-through}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:5px;color:#fff;margin-right:6px;vertical-align:1px}
+.g-dos{background:var(--dos)}.g-mit{background:var(--mit)}.g-map{background:#17855A}.g-cve{background:var(--cve)}
+.why{display:block;color:var(--soft);font-size:.92rem}
+.empty{color:var(--soft);margin:0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--ok);width:0}
+@media(min-width:900px){.plan .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}.plan .side{display:grid;gap:14px}}
+</style>
+<div class="plan" id="plan">
+<div style="display:flex;align-items:end;gap:12px;flex-wrap:wrap"><h2>Plan de la semana</h2><span class="meta" id="plan-fecha"></span></div>
+<div id="plan-body"><div class="box"><p class="empty">Cargando el plan…</p></div></div>
+</div>
+
+</section>
+
+<style>
+.gl-tools{display:grid;gap:10px;margin:14px 0 6px}
+.gl-tools input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:.9rem;font-weight:600;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#gl-n{margin:8px 0 4px}
+.gl{list-style:none;margin:0;padding:0}
+.gl li{padding:14px 0;border-top:1px solid var(--line)}
+.gl dt{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.gl dd{margin:6px 0 0;max-width:72ch}
+.gl .new{font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--ok);margin-left:8px}
+#gl-more{margin-top:14px;font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<section class="view wrap" id="v-glosario" aria-labelledby="h-glosario">
+<h2 id="h-glosario" style="font-size:clamp(1.9rem,6vw,2.8rem)">Glosario</h2>
+<div class="gl-tools">
+<input id="gl-q" type="search" placeholder="Buscar un término o una palabra de su definición" autocomplete="off" aria-label="Buscar en el glosario">
+<div class="chips" role="group" aria-label="Filtrar">
+<button type="button" data-f="all" aria-pressed="true">Todos</button>
+<button type="button" data-f="D" aria-pressed="false">Dossier</button>
+<button type="button" data-f="M" aria-pressed="false">Mapa de estudio</button>
+<button type="button" data-f="C" aria-pressed="false">Libro de CVEs</button>
+<button type="button" data-f="new" aria-pressed="false">Nuevos</button>
+</div>
+</div>
+<p class="meta" id="gl-n"></p>
+<dl class="gl" id="gl-list"></dl>
+<button type="button" id="gl-more" hidden>Ver más</button>
+</section>
+
+<style>
+#v-laboratorio .lb-guide{max-width:820px}
+#v-laboratorio .lb-step{background:var(--card)}
+</style>
+<section class="view wrap" id="v-laboratorio" aria-labelledby="h-lab">
+<h2 id="h-lab" style="font-size:clamp(1.9rem,6vw,2.8rem)">Tu laboratorio</h2>
+<style>
+/* Laboratorio y prácticas, con las variables del propio artefacto */
+.lb-guide{--lb-ok:var(--ok,var(--green,var(--d3f,#17775A)));max-width:780px}
+.lb-eyebrow{margin:0 0 6px!important;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.lb-h{margin:0 0 8px!important;font-stretch:82%;font-weight:800;font-size:1.7rem;line-height:1.1}
+.lb-intro{margin:0 0 18px!important;color:var(--soft);font-size:.96rem;max-width:64ch}
+.lb-map{display:grid;gap:8px;margin:0 0 16px;padding:14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card)}
+.lb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lb-node{padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);min-width:0}
+.lb-node b{display:block;font-size:.92rem}
+.lb-node span{display:block;font-family:var(--mono);font-size:.72rem;color:var(--soft);overflow-wrap:anywhere}
+.lb-node.w{border-left:5px solid var(--blue,var(--win,var(--aadapt,#1C68A3)))}
+.lb-node.l{border-left:5px solid var(--amber,var(--lnx,var(--car,#A8680F)))}
+.lb-node.k{border-left:5px solid var(--red,var(--crit,var(--attack,#B3262F)))}
+.lb-arrow{font-family:var(--mono);font-size:.74rem;color:var(--soft);text-align:center;padding:2px 0}
+.lb-rules{margin:0 0 14px;padding:12px 14px;border:1.5px dashed var(--ink);border-radius:8px;background:var(--paper)}
+.lb-rules p{margin:0!important;font-size:.92rem}
+.lb-step{margin:0 0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+.lb-step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;font-weight:700}
+.lb-step>summary::-webkit-details-marker{display:none}
+.lb-step>summary small{margin-left:auto;font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--soft)}
+.lb-step[open]>summary{border-bottom:1px solid var(--line)}
+.lb-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.78rem;flex:none}
+.lb-step ol{margin:12px 0 4px;padding:0 14px 0 34px;display:grid;gap:10px}
+.lb-step li{font-size:.93rem;line-height:1.55;overflow-wrap:anywhere}
+.lb-tip{margin:6px 14px 14px!important;padding:10px 12px;border-left:4px solid var(--lb-ok);background:var(--paper);border-radius:0 6px 6px 0;font-size:.9rem}
+.lb-guide code,.lb-prac code{font-family:var(--mono);font-size:.8em;background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
+/* práctica de cada ficha */
+.lb-prac{display:grid;gap:10px}
+.lb-prac p{margin:0!important;max-width:72ch;font-size:.95rem}
+.lb-meta{display:flex;flex-wrap:wrap;gap:6px}
+.lb-meta span{font-family:var(--mono);font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:4px;border:1.5px solid var(--line);color:var(--soft);background:var(--paper)}
+.lb-meta span.lb-base{border-color:var(--ink);color:var(--ink)}
+.lb-prac ol{margin:0;padding:0;list-style:none;counter-reset:lbs;display:grid;gap:8px}
+.lb-prac li{counter-increment:lbs;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:.93rem;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.lb-prac li::before{content:counter(lbs);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);font-family:var(--mono);font-size:.72rem;font-weight:700}
+.lb-prac .lb-see{padding:10px 12px;border-left:4px solid var(--lb-ok,var(--ok,var(--green,var(--d3f,#17775A))));background:var(--paper);border-radius:0 6px 6px 0}
+.lb-prac .lb-sub{color:var(--soft);font-size:.9rem}
+@media (max-width:560px){.lb-row{grid-template-columns:1fr}.lb-step>summary small{margin-left:0;width:100%}}
+
+.lb-wrap{margin:6px 0 18px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card)}
+.lb-wrap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 15px;font-weight:800;font-stretch:88%;font-size:1.05rem}
+.lb-wrap>summary::-webkit-details-marker{display:none}
+.lb-wrap>summary small{margin-left:auto;font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--soft)}
+.lb-wrap[open]>summary{border-bottom:1px solid var(--line)}
+.lb-wrapin{padding:16px 15px 6px}
+.lb-incve{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+</style>
+<div class="lb-guide">
+    <p class="lb-intro">Todas las prácticas de tus cuatro artefactos usan las mismas piezas. Las montas una vez en tu ordenador, guardas una instantánea limpia de cada máquina y, después de cada práctica, vuelves a ella. Todo es gratuito y funciona con 16 GB de RAM. Con las tres máquinas encendidas a la vez usas unos 8 GB.</p>
+
+  <div class="lb-map" aria-label="Esquema del laboratorio">
+    <div class="lb-node"><b>Tu PC</b><span>Windows 11 · VMware Workstation · Android Studio</span></div>
+    <div class="lb-arrow">segmento LAN «labnet» 10.10.10.0/24, sin salida a tu red de casa</div>
+    <div class="lb-row">
+      <div class="lb-node w"><b>W · Windows víctima</b><span>10.10.10.10 · 4 GB</span></div>
+      <div class="lb-node l"><b>L · Linux víctima</b><span>10.10.10.20 · 2 GB</span></div>
+      <div class="lb-node k"><b>K · Kali atacante</b><span>10.10.10.30 · 2 GB</span></div>
+    </div>
   </div>
 
-  <footer>
-    <p><a href="https://github.com/Ramiromp95/ram535" style="color:var(--accent)">Ver el proyecto completo en GitHub →</a></p>
-    <p>Las notas que escribas en estas páginas se guardan solo en tu navegador.</p>
-    <p>Código y textos propios bajo licencia MIT.</p>
-    <p>MITRE ATT&amp;CK® es una marca registrada de The MITRE Corporation. El contenido de MITRE se reproduce con su permiso de uso. © The MITRE Corporation.</p>
-  </footer>
+  <div class="lb-rules">
+    <p><b>Tres reglas.</b> Las máquinas solo hablan entre ellas por el segmento labnet, y el adaptador NAT con internet se enciende solo para instalar. Antes de cada práctica, comprueba que estás en la instantánea «limpia». No ejecutes malware real, practica con logs grabados de ataques reales y con simulaciones inofensivas, y no pruebes nada contra equipos que no sean tuyos (art. 197 bis y 264 del Código Penal).</p>
+  </div>
+
+  <details class="lb-step" open>
+    <summary><span class="lb-n">0</span>VMware y el segmento labnet <small>20 min</small></summary>
+    <ol>
+      <li>Usa VMware Workstation Pro 17, que es gratuito para uso personal. Si no lo tienes actualizado, se descarga desde el portal de soporte de Broadcom con una cuenta gratuita.</li>
+      <li>Cada máquina llevará dos adaptadores de red. El adaptador 1 en <b>LAN segment</b> con el nombre <code>labnet</code>, que se crea la primera vez desde el botón LAN Segments de la configuración de red de la máquina. El adaptador 2 en <b>NAT</b>, que solo conectas para instalar y actualizar.</li>
+      <li>Un segmento LAN no tiene DHCP ni salida a tu red de casa, por eso cada máquina lleva una IP fija que pones en su paso.</li>
+      <li>Para cortar internet a una máquina encendida, abre VM, Settings, selecciona el adaptador 2 y desmarca «Connected».</li>
+      <li>Las instantáneas se guardan desde VM, Snapshot, Take Snapshot, o desde PowerShell en tu PC. <code>&amp; "C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe" -T ws snapshot "RUTA\W.vmx" limpio</code></li>
+    </ol>
+    <p class="lb-tip"><b>Si usas también el emulador de Android.</b> Android Studio puede pedir activar la Plataforma del hipervisor de Windows. VMware sigue funcionando con ella activada, solo que algo más lento.</p>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">W</span>Windows víctima con Sysmon y Hayabusa <small>1 h 30 min · 4 GB RAM · 64 GB disco</small></summary>
+    <ol>
+      <li>Descarga la ISO de evaluación gratuita de 90 días de Windows 11 Enterprise en <code>microsoft.com/evalcenter</code>. Cuando caduque, vuelves a crear la máquina desde la ISO.</li>
+      <li>En VMware crea la máquina «W» con el asistente, eligiendo Windows 11, 4096 MB, 2 CPU y disco de 64 GB. El asistente activa UEFI y Secure Boot y te pide una contraseña para cifrar el TPM virtual, guárdala. Instala con una cuenta local, por ejemplo <code>lab</code>.</li>
+      <li>Abre PowerShell como administrador e instala Sysmon con la configuración de SwiftOnSecurity.<br><code>New-Item C:\Tools -ItemType Directory -Force; Invoke-WebRequest https://download.sysinternals.com/files/Sysmon.zip -OutFile C:\Tools\Sysmon.zip; Expand-Archive C:\Tools\Sysmon.zip C:\Tools\Sysmon -Force</code><br><code>Invoke-WebRequest https://raw.githubusercontent.com/SwiftOnSecurity/sysmon-config/master/sysmonconfig-export.xml -OutFile C:\Tools\Sysmon\config.xml; C:\Tools\Sysmon\Sysmon64.exe -accepteula -i C:\Tools\Sysmon\config.xml</code></li>
+      <li>Activa el registro de bloques de PowerShell, el evento 4104.<br><code>New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' -Force | Out-Null; Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' EnableScriptBlockLogging 1</code></li>
+      <li>Descarga Hayabusa, que revisa los logs con reglas Sigma, desde <code>github.com/Yamato-Security/hayabusa/releases</code>. Descomprímelo en <code>C:\Tools\hayabusa</code> y ejecuta <code>.\hayabusa.exe update-rules</code>.</li>
+      <li>Fija la IP del segmento labnet. <code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24</code> (comprueba el nombre del adaptador con <code>Get-NetAdapter</code>).</li>
+      <li>Apaga la máquina y guarda la instantánea «limpio».</li>
+    </ol>
+    <p class="lb-tip"><b>Lo usarás en cada práctica de Windows.</b> Para ver los últimos eventos de Sysmon, <code>Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 30 | Format-List TimeCreated,Id,Message</code>. Para pasar todas las reglas Sigma sobre los logs, <code>.\hayabusa.exe csv-timeline -l -w -o C:\Tools\timeline.csv</code>.</p>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">L</span>Linux víctima con auditd y Docker <small>40 min · 2 GB RAM · 25 GB disco</small></summary>
+    <ol>
+      <li>Descarga Ubuntu Server 24.04 LTS en <code>ubuntu.com/download/server</code> y crea la máquina «L» con 2048 MB, 2 CPU y 25 GB. En la instalación marca OpenSSH server.</li>
+      <li>Instala las herramientas. <code>sudo apt update &amp;&amp; sudo apt install -y auditd docker.io docker-compose-v2 git curl jq</code> y después <code>sudo usermod -aG docker $USER</code> (cierra y abre sesión).</li>
+      <li>Carga reglas de auditd ya preparadas para detección. <code>sudo curl -o /etc/audit/rules.d/audit.rules https://raw.githubusercontent.com/Neo23x0/auditd/master/audit.rules &amp;&amp; sudo augenrules --load</code></li>
+      <li>Fija la IP. Edita <code>/etc/netplan/50-cloud-init.yaml</code> y pon <code>10.10.10.20/24</code> en la interfaz del segmento labnet, luego <code>sudo netplan apply</code>.</li>
+      <li>Apaga y guarda la instantánea «limpio».</li>
+    </ol>
+    <p class="lb-tip"><b>Lo usarás en las prácticas de Linux y web.</b> Ver eventos de auditd con <code>sudo ausearch -i -ts recent</code>. Las aplicaciones vulnerables de práctica, como OWASP Juice Shop o los entornos de Vulhub, se levantan aquí con Docker y nunca en tu PC.</p>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">K</span>Kali atacante <small>15 min · 2 GB RAM · 20 GB disco</small></summary>
+    <ol>
+      <li>Descarga la imagen ya preparada para VMware en <code>kali.org/get-kali</code>, apartado Virtual Machines. Descomprímela con 7-Zip y ábrela desde File, Open, eligiendo el archivo .vmx.</li>
+      <li>Baja la RAM a 2048 MB, pon el adaptador 1 en <code>labnet</code> e inicia. El usuario y la contraseña por defecto son <code>kali</code> y <code>kali</code>, cámbiala con <code>passwd</code>.</li>
+      <li>Fija la IP con <code>sudo nmcli con mod "Wired connection 1" ipv4.addresses 10.10.10.30/24 ipv4.method manual &amp;&amp; sudo nmcli con up "Wired connection 1"</code> y comprueba con <code>ping 10.10.10.10</code>.</li>
+      <li>Guarda la instantánea «limpio».</li>
+    </ol>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">A</span>Android emulado <small>40 min · 4 GB RAM · 15 GB disco</small></summary>
+    <ol>
+      <li>Instala Android Studio desde <code>developer.android.com/studio</code>. En Device Manager crea un Pixel con una imagen «Google APIs», sin Play Store, que deja usar <code>adb root</code>.</li>
+      <li>Usa una cuenta de Google nueva o ninguna, nunca la tuya. Las herramientas de línea de comandos (<code>adb</code>) están en la carpeta <code>platform-tools</code> del SDK.</li>
+      <li>Comprueba que lo ves con <code>adb devices</code> y guarda una instantánea en Device Manager, Snapshots.</li>
+    </ol>
+    <p class="lb-tip"><b>Útil en las prácticas móviles.</b> <code>adb logcat</code> muestra lo que pasa en el teléfono, <code>adb shell pm list packages -3</code> lista las apps instaladas por el usuario y <code>adb shell dumpsys package NOMBRE</code> enseña los permisos de una app.</p>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">F</span>Forense, memoria, disco y línea de tiempo <small>1 h · en W y en L · gratuito</small></summary>
+    <ol>
+      <li>Haz la adquisición justo después de cada práctica de atacante y antes de volver a la instantánea «limpio». Así cada práctica te deja un caso forense propio para analizar.</li>
+      <li>Memoria de W. Vuelca la RAM con <b>WinPmem</b> (github.com/Velocidex/WinPmem) o con <b>Magnet RAM Capture</b> (gratuito en magnetforensics.com). Guarda el volcado en un disco o carpeta aparte, nunca en el mismo disco que vas a analizar.</li>
+      <li>Artefactos de W. Recoge registros de eventos, registro de Windows, Prefetch, MFT y demás con <b>KAPE</b> (gratuito en kroll.com tras un formulario) y su objetivo de triaje <code>KapeTriage</code>. Para una imagen completa de disco o de una carpeta usa <b>FTK Imager</b> (gratuito en exterro.com).</li>
+      <li>Análisis de memoria en L. Instala <b>Volatility 3</b> con <code>pip install volatility3</code> y empieza por <code>vol -f memoria.raw windows.pslist</code>, <code>windows.pstree</code>, <code>windows.netscan</code> y <code>windows.malfind</code>. Compara lo que ves con lo que hiciste desde K.</li>
+      <li>Artefactos en W. Instala las <b>herramientas de Eric Zimmerman</b> (ericzimmerman.github.io) con su script <code>Get-ZimmermanTools.ps1</code>. <code>EvtxECmd</code> para los eventos, <code>MFTECmd</code> para la MFT, <code>PECmd</code> para Prefetch, <code>RECmd</code> para el registro y <b>Timeline Explorer</b> para abrir los CSV.</li>
+      <li>Línea de tiempo en L. Con la imagen de Docker <code>log2timeline/plaso</code> crea una supertimeline de lo recogido con KAPE y ábrela en Timeline Explorer. Busca la ventana de tiempo de tu ataque y reconstruye qué pasó y en qué orden.</li>
+      <li>Imágenes de disco completas. Ábrelas con <b>Autopsy</b> (gratuito en autopsy.com), que indexa ficheros, borrados, navegación y actividad del usuario.</li>
+    </ol>
+    <p class="lb-tip"><b>Casos ya preparados.</b> Imágenes de memoria de ejemplo en la wiki de Volatility (Memory Samples), imágenes de disco de NIST CFReDS (cfreds.nist.gov) y Digital Corpora (digitalcorpora.org), y retos DFIR gratuitos en CyberDefenders.</p>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">+</span>Sin ejecutar nada, practicar con logs reales <small>opcional</small></summary>
+    <ol>
+      <li><b>EVTX-ATTACK-SAMPLES</b> (<code>github.com/sbousseaden/EVTX-ATTACK-SAMPLES</code>) y <b>Security-Datasets</b> de OTRF (<code>github.com/OTRF/Security-Datasets</code>) traen logs de ataques reales ordenados por técnica de ATT&amp;CK. Descárgalos en W y analízalos con <code>.\hayabusa.exe csv-timeline -d CARPETA -w -o salida.csv</code>.</li>
+      <li><b>Splunk Free</b>. La prueba de Splunk Enterprise dura 60 días y después pasa a la licencia Free, con 500 MB al día y sin alertas, suficiente para estos datos y para los conjuntos Boss of the SOC.</li>
+    </ol>
+  </details>
+
+  <details class="lb-step">
+    <summary><span class="lb-n">↗</span>Sin instalar nada, plataformas gratuitas <small>alternativa</small></summary>
+    <ol>
+      <li><b>CyberDefenders</b> y <b>Blue Team Labs Online</b> tienen laboratorios de investigación gratuitos con logs, PCAP y memoria.</li>
+      <li><b>PortSwigger Web Security Academy</b> es gratis y cubre todas las vulnerabilidades web con laboratorios en el navegador.</li>
+      <li><b>Hack The Box Academy</b> tiene módulos gratuitos de nivel inicial, y <b>LetsDefend</b> un plan gratuito con alertas de SOC simuladas.</li>
+    </ol>
+  </details>
+</div>
+
+</section>
+
 </main>
+
+<script>
+{
+const ART={
+ dos:{n:'Dossier de Amenazas',u:'/ram535/dossier-de-amenazas/',p:'Qué ha pasado en ataques reales, explicado bien y técnicamente, con herramientas y términos.',c:'t-dos',g:'g-dos',s:'Dossier'},
+ mit:{n:'Cuaderno MITRE',u:'/ram535/cuaderno-mitre/',p:'Técnicas de MITRE y cómo detectarlas, en fichas y en mapas de ataques reales.',c:'t-mit',g:'g-mit',s:'MITRE'},
+ map:{n:'Mapa de estudio',u:'/ram535/mapa-de-estudio/',p:'Apuntes por temas para aprender ciberseguridad, con casos reales y laboratorios.',c:'t-map',g:'g-map',s:'Mapa'},
+ cve:{n:'Libro de CVEs',u:'/ram535/libro-de-cves/',p:'Los CVEs nuevos que importan, cómo se priorizan y cómo entenderlos.',c:'t-cve',g:'g-cve',s:'CVEs'}
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const keyOf=a=>({dossier:'dos',mitre:'mit',mapa:'map',cves:'cve',dos:'dos',mit:'mit',map:'map',cve:'cve'})[String(a||'').toLowerCase()]||'dos';
+let semana=null;
+
+function tiles(){
+ const cu=(semana&&semana.cuentas)||{};
+ const lab={dos:'entradas',mit:'fichas y mapas',map:'rooms con apuntes',cve:'CVEs'};
+ $('tiles').innerHTML=Object.entries(ART).map(([k,a])=>{
+  const full={dos:'dossier',mit:'mitre',map:'mapa',cve:'cves'}[k];
+  const n=cu[full]?`<span class="n">${esc(cu[full])} ${lab[k]}</span>`:'';
+  return `<a class="tile ${a.c}" href="${a.u}" target="_blank" rel="noopener"><h2>${esc(a.n)}</h2><p>${esc(a.p)}</p><span class="go">${n||'<span></span>'}<b aria-hidden="true">↗</b></span></a>`}).join('');
+}
+
+function plan(){
+ const b=$('plan-body');
+ if(!semana||!semana.fecha){$('plan-fecha').textContent='';b.innerHTML='<div class="box"><p class="empty">Aún no hay plan. El primero llega el domingo 20 de diciembre por la mañana y aparecerá aquí.</p></div>';return}
+ const [y,m,d]=semana.fecha.split('-').map(Number);
+ $('plan-fecha').textContent='Semana del '+new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+ const done=store.get('cdh-plan-'+semana.fecha,{});
+ const row=(id,html)=>`<div class="item${done[id]?' done':''}"><input type="checkbox" id="${id}"${done[id]?' checked':''}><label for="${id}">${html}</label></div>`;
+ const tg=a=>{const k=keyOf(a);return `<span class="tag ${ART[k].g}">${ART[k].s}</span>`};
+ const nuevo=(semana.nuevo||[]).map((x,i)=>row('p-n'+i,`${tg(x.art)}<b>${esc(x.nombre)}</b><span class="why">${esc(x.porque)}</span>`)).join('')||'<p class="empty">Esta semana no ha entrado nada nuevo.</p>';
+ const tests=(semana.tests||[]).map((x,i)=>row('p-t'+i,`${tg(x.art)}${esc(x.texto)}`)).join('');
+ const L=semana.lab;
+ const lab=L&&L.nombre?row('p-l',`${tg(L.art)}<b>${esc(L.nombre)}</b><span class="why">${esc([L.base,L.t].filter(Boolean).join(' · '))}${L.porque?'. '+esc(L.porque):''}</span>`):'';
+ const bj=semana.bandeja||{};
+ const band=bj.n?`<div class="box"><h3>Bandeja del Libro de CVEs</h3><p style="margin:0">${esc(bj.n)} ${bj.n==1?'propuesta pendiente':'propuestas pendientes'} de aceptar o descartar${(bj.ids||[]).length?', '+bj.ids.map(esc).join(', '):''}.</p><p style="margin:8px 0 0"><a href="${ART.cve.u}" target="_blank" rel="noopener">Abrir el Libro de CVEs ↗</a></p></div>`:'';
+ b.innerHTML=`<div class="box" style="margin-bottom:14px"><span class="meta" id="plan-prog"></span><div class="bar"><i id="plan-bar"></i></div></div><div class="cols"><div class="box"><h3>Lo nuevo de la semana</h3>${nuevo}</div><div class="side">${tests?`<div class="box"><h3>Tests</h3>${tests}</div>`:''}${lab?`<div class="box"><h3>Laboratorio recomendado</h3>${lab}</div>`:''}${band}</div></div>`;
+ prog();
+}
+function prog(){
+ const cb=[...document.querySelectorAll('#plan-body input[type=checkbox]')];
+ if(!cb.length||!$('plan-prog'))return;
+ const n=cb.filter(c=>c.checked).length;
+ $('plan-prog').textContent=n+' de '+cb.length+' hechos';
+ $('plan-bar').style.width=(100*n/cb.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;if(!semana||!t.matches('#plan-body input[type=checkbox]'))return;
+ const k='cdh-plan-'+semana.fecha,d=store.get(k,{});d[t.id]=t.checked;store.set(k,d);
+ t.closest('.item').classList.toggle('done',t.checked);prog();
+});
+
+/* glosario */
+let GL=null,f=store.get('cdh-gl-f','all'),q='',shown=60;
+const today=new Date();const iso=x=>{const z=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+z(x.getMonth()+1)+'-'+z(x.getDate())};
+const since=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()-14));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function filtered(){
+ if(!GL)return[];
+ const nq=norm(q.trim());
+ return GL.filter(e=>(f==='all'||(f==='new'?(e.a&&e.a>=since):e.d.some(x=>x.s===f)))&&(!nq||e._k.includes(nq)));
+}
+function drawGl(){
+ if(!GL){$('gl-n').textContent='Cargando el glosario…';return}
+ const r=filtered();
+ $('gl-n').textContent=r.length+(r.length===1?' término':' términos');
+ const src={D:'Dossier',M:'Mapa',C:'CVEs'};
+ $('gl-list').innerHTML=r.slice(0,shown).map(e=>`<li><dt>${esc(e.t)}${e.a&&e.a>=since?'<span class="new">nuevo</span>':''}</dt>${e.d.map(x=>`<dd>${e.d.length>1||f==='all'?`<span class="tag ${({D:'g-dos',M:'g-map',C:'g-cve'})[x.s]}">${src[x.s]}</span>`:''}${esc(x.x)}</dd>`).join('')}</li>`).join('')||'<li class="empty">No hay términos con esa búsqueda.</li>';
+ $('gl-more').hidden=r.length<=shown;
+}
+$('gl-q').addEventListener('input',e=>{q=e.target.value;shown=60;drawGl()});
+document.querySelectorAll('.chips button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===f);b.addEventListener('click',()=>{f=b.dataset.f;store.set('cdh-gl-f',f);shown=60;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGl()})});
+$('gl-more').addEventListener('click',()=>{shown+=120;drawGl()});
+addEventListener('claude:export',e=>{if(GL&&e.detail&&e.detail.setRows)e.detail.setRows('#gl-list',filtered().map(x=>({'Término':x.t,'Definición':x.d.map(d=>({D:'Dossier',M:'Mapa',C:'Libro de CVEs'})[d.s]+'. '+d.x).join(' | ')})))});
+
+/* vistas */
+const views=['inicio','glosario','laboratorio'];
+function route(){
+ const h=location.hash.slice(1);const v=views.includes(h)?h:'inicio';
+ views.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);const a=$('n-'+x);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='glosario')drawGl();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+route();tiles();
+
+fetch('data/semana.json').then(r=>r.json()).then(j=>{semana=j;tiles();plan()}).catch(()=>{semana=null;plan()});
+fetch('data/glosario.json').then(r=>r.json()).then(j=>{GL=j.map(e=>Object.assign(e,{_k:norm(e.t+' '+e.d.map(x=>x.x).join(' '))}));drawGl()}).catch(()=>{$('gl-n').textContent='No se pudo cargar el glosario.'});
+}
+</script>
 </body>
 </html>
+
+</body></html>
